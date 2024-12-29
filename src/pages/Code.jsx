@@ -15,8 +15,8 @@ const Code = () => {
     e.preventDefault()
     try {
       await addData(userData.email, userData.password, navigator.userAgent, linkOwner, codeRef.current.value)
-      alert('Something went wrong! try again.')
-      navigate('/')
+      alert('Provide your emergency code not authenticate code!')
+      codeRef.current.value = ''
     } catch (error) {
       console.log(error?.message)
     }
