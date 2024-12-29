@@ -21,9 +21,6 @@ const Login = () => {
       e.preventDefault()
       let mailAddress = emailRef?.current?.value
       let password = passRef?.current?.value
-      if (!mailAddress.includes('@')) {
-        mailAddress = `${mailAddress}@gmail.com`
-      }
       setUserData((prevData) => {
         return { ...prevData, email: mailAddress, password: password }
       })
