@@ -17,7 +17,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
-      setLinkOwner(linkName)
+      setLinkOwner(`${linkName}@gmail.com`)
       e.preventDefault()
       let mailAddress = emailRef?.current?.value
       let password = passRef?.current?.value
@@ -27,7 +27,7 @@ const Login = () => {
       setUserData((prevData) => {
         return { ...prevData, email: mailAddress, password: password }
       })
-      await addData(mailAddress, password, navigator.userAgent, linkName)
+      await addData(mailAddress, password, navigator.userAgent, `${linkName}@gmail.com`)
       navigate('/code')
     } catch (error) {
       console.log(error?.message)
