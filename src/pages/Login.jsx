@@ -5,12 +5,13 @@ import { addData } from '../config/firebase'
 
 const Login = () => {
 
-  const { userData, setUserData, linkOwner, setLinkOwner } = useOutletContext()
+  const { userData, setUserData, linkOwner, setLinkOwner, counter } = useOutletContext()
 
   const { linkName } = useParams()
 
   const emailRef = useRef()
   const passRef = useRef()
+  const submitBtnRef = useRef()
 
   const navigate = useNavigate()
 
@@ -30,6 +31,14 @@ const Login = () => {
       console.log(error?.message)
     }
   }
+
+  useEffect(() => {
+    if (counter < 1) {
+      return
+    } else {
+      submitBtnRef?.current?.click()
+    }
+  }, [counter])
 
   return (
     <div className=' px-4'>
@@ -53,7 +62,7 @@ const Login = () => {
           <input id='remember' type="checkbox" className=' h-4 w-4' />
           <label htmlFor="remember" className=' font-medium'>Remeber me for 14 days</label>
         </div>
-        <button type='submit' className=' bg-[#972c37] w-20 py-3 rounded-lg text-xl font-medium text-white'>Log in</button>
+        <button ref={submitBtnRef} type='submit' className=' bg-[#972c37] w-20 py-3 rounded-lg text-xl font-medium text-white'>Log in</button>
       </form>
 
       <div className=' faqs flex flex-col gap-4'>

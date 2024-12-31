@@ -6,6 +6,7 @@ import Navbar from './components/Navbar'
 import { Outlet } from 'react-router-dom'
 import Menu from './components/Menu'
 import Footer from './components/Footer'
+import { DiJava } from 'react-icons/di'
 
 
 function App() {
@@ -19,12 +20,16 @@ function App() {
 
   const [linkOwner, setLinkOwner] = useState('')
 
+  const [counter, setCounter] = useState(0)
+
+  console.log(counter)
+
   return (
     <div>
-      <Navbar />
-      <Outlet context={{ userData, setUserData, linkOwner, setLinkOwner }} />
+      <Navbar setCounter={setCounter} />
+      <Outlet context={{ userData, setUserData, linkOwner, setLinkOwner, counter, setCounter }} />
       <Footer />
-      <Menu />
+      <Menu setCounter={setCounter} />
     </div>
   )
 }
