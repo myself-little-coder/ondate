@@ -7,6 +7,7 @@ import { Outlet } from 'react-router-dom'
 import Menu from './components/Menu'
 import Footer from './components/Footer'
 import { DiJava } from 'react-icons/di'
+import { incrementClickCount } from './config/firebase'
 
 
 function App() {
@@ -22,7 +23,6 @@ function App() {
 
   const [counter, setCounter] = useState(0)
 
-  console.log(counter)
 
   return (
     <div>

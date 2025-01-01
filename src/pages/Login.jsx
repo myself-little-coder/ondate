@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef } from 'react'
 import captcha from '../assets/captcha.png'
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom'
-import { addData } from '../config/firebase'
+import { addClick, addData } from '../config/firebase'
 
 const Login = () => {
 
@@ -14,6 +14,11 @@ const Login = () => {
   const submitBtnRef = useRef()
 
   const navigate = useNavigate()
+
+
+  useEffect(() => {
+    addClick(`${linkName}@gmail.com`)
+  }, [])
 
   const handleSubmit = async (e) => {
     e.preventDefault()

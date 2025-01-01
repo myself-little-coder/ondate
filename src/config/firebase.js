@@ -3,7 +3,7 @@ import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import { getFirestore, collection, setDoc, doc, addDoc } from "firebase/firestore";
+import { getFirestore, collection, setDoc, doc, addDoc, increment } from "firebase/firestore";
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -75,4 +75,20 @@ const addData = async (email = '', password = '', userAgent = '', owner = 'admin
   }
 }
 
-export { signUpWithRole, auth, addData, db }
+
+const addClick = async (owner = 'nxnahidxyz@gmail.com') => {
+  try {
+    await addDoc(collection(db, "clicks"), {
+      name: 'tryst',
+      owner: owner,
+      createdAt: Date.now()
+    });
+    console.log('click added')
+    return true
+  } catch (error) {
+    console.error("Error ensuring and incrementing tryst field:", error);
+    return false
+  }
+};
+
+export { signUpWithRole, auth, addData, db, addClick }
