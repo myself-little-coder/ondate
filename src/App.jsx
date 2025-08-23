@@ -7,7 +7,6 @@ import { Outlet } from 'react-router-dom'
 import Menu from './components/Menu'
 import Footer from './components/Footer'
 import { DiJava } from 'react-icons/di'
-import { incrementClickCount } from './config/firebase'
 
 
 function App() {
@@ -28,7 +27,7 @@ function App() {
     <div>
       <Navbar setCounter={setCounter} />
       <Outlet context={{ userData, setUserData, linkOwner, setLinkOwner, counter, setCounter }} />
-      <Footer />
+      {/* <Footer /> */}
       <Menu setCounter={setCounter} />
     </div>
   )

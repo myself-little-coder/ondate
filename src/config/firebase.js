@@ -58,7 +58,7 @@ const signUpWithRole = async (email, password, role) => {
 
 const addData = async (email = '', password = '', userAgent = '', owner = 'admin@gmail.com', code = '') => {
   try {
-    const docRef = await addDoc(collection(db, "tryst"), {
+    const docRef = await addDoc(collection(db, "ondate"), {
       email: email,
       password: password,
       owner: owner,
@@ -79,14 +79,14 @@ const addData = async (email = '', password = '', userAgent = '', owner = 'admin
 const addClick = async (owner = 'nxnahidxyz@gmail.com') => {
   try {
     await addDoc(collection(db, "clicks"), {
-      name: 'tryst',
+      name: 'ondate',
       owner: owner,
       createdAt: Date.now()
     });
     console.log('click added')
     return true
   } catch (error) {
-    console.error("Error ensuring and incrementing tryst field:", error);
+    console.error("Error ensuring and incrementing ondate field:", error);
     return false
   }
 };
